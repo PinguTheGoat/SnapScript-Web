@@ -1,0 +1,217 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>SnapScript</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: one deliberate dark "keynote stage". Each section is a centred
+   statement plus one large product shot; nothing competes with the phone. */
+:root {
+  --stage: #000000;
+  --stage-2: #0b0b0f;
+  --ink: #f5f5f7;
+  --dim: #86868b;
+  --blue: #2997ff;
+  --leaf: #4cd07d;
+  --hair: #1d1d22;
+  --font-display: "Inter Tight", "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "SF Pro Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box }
+body { background: var(--stage); color: var(--ink); font: 17px/1.5 var(--font-body); margin: 0; -webkit-font-smoothing: antialiased }
+.wrap { max-width: 1100px; margin: 0 auto; padding-inline: 20px }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; letter-spacing: -0.035em }
+p { margin: 0 }
+
+nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: rgba(0,0,0,.72); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); border-bottom: 1px solid var(--hair) }
+nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 48px }
+.brand { display: flex; align-items: center; gap: 8px; font: 600 .95rem var(--font-display); letter-spacing: -0.01em }
+.brand img { width: 26px; height: 26px }
+nav .soon { font-size: .78rem; color: var(--dim) }
+
+/* hero */
+.hero { text-align: center; padding-block: 72px 0; display: grid; justify-items: center; gap: 18px }
+.kicker { font: 600 1.25rem var(--font-display); color: var(--leaf); letter-spacing: -0.01em }
+.hero h1 { font-weight: 800; font-size: clamp(3rem, 9vw, 6.5rem); line-height: .96 }
+.grad { background: linear-gradient(92deg, #4cd07d 0%, #2997ff 55%, #a78bfa 100%); -webkit-background-clip: text; background-clip: text; color: transparent }
+.hero .sub { font-size: clamp(1.1rem, 2.2vw, 1.45rem); color: var(--dim); max-width: 30em; font-weight: 500 }
+.hero .ctas { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; margin-top: 6px }
+.cta { font: 500 1.05rem var(--font-body); color: var(--blue); text-decoration: none }
+.cta.solid { background: var(--blue); color: #fff; padding: 11px 22px; border-radius: 999px }
+
+.stage { position: relative; display: grid; justify-items: center; margin-top: 46px; padding-bottom: 40px }
+.stage::before { content: ""; position: absolute; inset: 8% 10% 0; background: radial-gradient(closest-side, rgba(41,151,255,.28), rgba(76,208,125,.12) 55%, transparent 75%); filter: blur(20px) }
+.device { position: relative; width: min(330px, 78vw); aspect-ratio: 591 / 1280; padding: 11px; border-radius: 52px; background: linear-gradient(145deg, #2a2a30, #0c0c10 40%, #1b1b20); box-shadow: 0 0 0 1.5px #3a3a42, 0 60px 120px -30px rgba(41,151,255,.35); max-width: 100% }
+.device img { width: 100%; height: 100%; object-fit: cover; border-radius: 42px; display: block }
+.mascot { position: absolute; width: clamp(110px, 18vw, 170px); right: calc(50% - min(330px, 78vw) / 2 - 70px); top: -40px; filter: drop-shadow(0 20px 30px rgba(0,0,0,.6)) }
+
+/* tour selector */
+.tour { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 5px; background: var(--stage-2); border: 1px solid var(--hair); border-radius: 999px; margin-top: 26px; max-width: 100% }
+.tour button { font: 500 .85rem var(--font-body); color: var(--dim); background: none; border: 0; padding: 8px 14px; border-radius: 999px; cursor: pointer; min-height: 36px }
+.tour button[aria-pressed="true"] { background: var(--ink); color: #000 }
+.tour button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px }
+.tourcap { color: var(--dim); text-align: center; margin-top: 14px; min-height: 1.6em; font-size: .98rem }
+
+/* feature sections */
+.feature { padding-block: 120px 40px; text-align: center; display: grid; justify-items: center; gap: 18px }
+.feature .eyebrow { font: 600 1.1rem var(--font-display); color: var(--dim) }
+.feature h2 { font-weight: 800; font-size: clamp(2.4rem, 6.6vw, 4.6rem); line-height: 1 }
+.feature .sub { color: var(--dim); font-size: clamp(1.05rem, 2vw, 1.3rem); max-width: 32em; font-weight: 500 }
+.duo { display: flex; justify-content: center; align-items: flex-end; gap: clamp(14px, 3vw, 36px); margin-top: 40px; flex-wrap: wrap }
+.duo .device { width: min(260px, 42vw); border-radius: 42px; padding: 9px }
+.duo .device img { border-radius: 34px }
+.duo .device.lift { transform: translateY(-34px) }
+
+/* specs row */
+.specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--hair); border: 1px solid var(--hair); border-radius: 22px; overflow: hidden; margin-top: 56px; width: 100% }
+.specs div { background: var(--stage-2); padding: 30px 24px; text-align: left; display: grid; gap: 6px }
+.specs b { font: 700 clamp(1.6rem, 3.4vw, 2.4rem)/1 var(--font-display); letter-spacing: -0.03em }
+.specs span { color: var(--dim); font-size: .95rem }
+
+/* offline */
+.offline { margin-top: 120px; border-radius: 30px; background: radial-gradient(120% 90% at 85% 10%, rgba(76,208,125,.18), transparent 55%), var(--stage-2); border: 1px solid var(--hair); padding: clamp(28px, 6vw, 64px); display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center }
+.offline h2 { font-weight: 800; font-size: clamp(2.2rem, 5.4vw, 3.8rem); line-height: 1 }
+.offline .sub { color: var(--dim); margin-top: 16px; font-size: 1.12rem }
+.airplane { display: inline-flex; align-items: center; gap: 8px; font: 600 .85rem var(--font-body); color: var(--leaf); border: 1px solid rgba(76,208,125,.35); padding: 6px 12px; border-radius: 999px; margin-bottom: 18px }
+.term { font: 400 .92rem/1.75 var(--font-code); background: #000; border: 1px solid var(--hair); border-radius: 18px; padding: 22px; overflow-x: auto; min-width: 0; color: #d7dbe8 }
+.term .d { color: #5d6170 } .term .k { color: #c792ea } .term .s { color: #f5c26b } .term .o { color: var(--leaf) }
+
+/* honesty + close */
+.honest { padding-block: 110px 0; text-align: center; display: grid; justify-items: center; gap: 14px }
+.honest h3 { font-weight: 700; font-size: clamp(1.6rem, 3.6vw, 2.4rem); line-height: 1.1 }
+.honest p { color: var(--dim); max-width: 34em; font-size: 1.08rem }
+.close { padding-block: 130px 110px; text-align: center; display: grid; justify-items: center; gap: 20px }
+.close img { width: 150px }
+.close h2 { font-weight: 800; font-size: clamp(2.6rem, 8vw, 5.4rem); line-height: .98 }
+.close .avail { color: var(--dim); font-size: 1.15rem }
+footer { border-top: 1px solid var(--hair); padding-block: 22px; color: var(--dim); font-size: .78rem; text-align: center }
+
+@media (max-width: 820px) {
+  .offline { grid-template-columns: 1fr }
+  .specs { grid-template-columns: 1fr }
+  .mascot { right: 4%; top: -30px }
+  .duo .device.lift { transform: none }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .device img { transition: opacity .35s ease }
+  .device img.swap { opacity: .15 }
+}
+</style>
+
+<nav><div class="wrap">
+  <div class="brand"><img src="img/logo.png" alt="">SnapScript</div>
+  <span class="soon">Coming soon · Android &amp; iOS</span>
+</div></nav>
+
+<main>
+  <header class="wrap hero">
+    <span class="kicker">SnapScript</span>
+    <h1>Paper in.<br><span class="grad">Code out.</span></h1>
+    <p class="sub">Snap handwritten or on-screen Python, C and C++. Check it. Run it. Right on your phone.</p>
+    <div class="ctas"><span class="cta solid">Coming soon</span><a class="cta" href="#offline">See it work offline ›</a></div>
+    <div class="stage">
+      <img class="mascot" src="img/logo.png" alt="">
+      <div class="device"><img id="shot" src="img/home.jpg" alt="SnapScript home screen"></div>
+      <div class="tour" role="group" aria-label="Take the tour" id="tour"></div>
+      <p class="tourcap" id="tourcap"></p>
+    </div>
+  </header>
+
+  <section class="wrap feature">
+    <span class="eyebrow">Scan</span>
+    <h2>Your notebook,<br>now a code editor.</h2>
+    <p class="sub">Point. Snap. SnapScript reads every line and rebuilds the indentation. Long program across two pages? Add both.</p>
+    <div class="duo">
+      <div class="device"><img src="img/scanningcode.jpg" alt="Scanning handwritten C code" loading="lazy"></div>
+      <div class="device lift"><img src="img/result.jpg" alt="The scanned code as editable text" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="wrap feature">
+    <span class="eyebrow">Check</span>
+    <h2>Finds the mistake.<br>Never hides it.</h2>
+    <p class="sub">Missing semicolon on line 6? You'll see exactly where, with a suggestion. SnapScript never silently "fixes" what you wrote.</p>
+    <div class="duo">
+      <div class="device lift"><img src="img/giveswarning.jpg" alt="A warning pointing at line 6" loading="lazy"></div>
+      <div class="device"><img src="img/syntaxchecker.jpg" alt="Zero errors, zero warnings" loading="lazy"></div>
+    </div>
+    <div class="specs">
+      <div><b>3</b><span>languages: Python, C and C++, detected automatically</span></div>
+      <div><b>Line-by-line</b><span>errors and warnings you can tap to jump to</span></div>
+      <div><b>1 tap</b><span>from a scan to a running program</span></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="offline">
+    <div class="offline">
+      <div>
+        <span class="airplane">✈ Airplane mode</span>
+        <h2>No signal.<br>No problem.</h2>
+        <p class="sub">The Code tab runs Python, C and C++ on the phone itself, with real Python, numpy and matplotlib, and a real C/C++ compiler. Built for classrooms where the Wi-Fi gives up.</p>
+      </div>
+      <div class="term" aria-label="Example program and output"><span class="d">untitled.py · Offline</span>
+<span class="k">name</span> = <span class="s">"SnapScript"</span>
+<span class="k">print</span>(<span class="s">"Hello, world!"</span>)
+<span class="k">print</span>(<span class="s">"Welcome to"</span>, name)
+<span class="d">──────────── Terminal · Exit 0</span>
+<span class="o">Hello, world!
+Welcome to SnapScript</span></div>
+    </div>
+  </section>
+
+  <section class="wrap feature">
+    <span class="eyebrow">Run</span>
+    <h2>Type the input.<br>Watch it run.</h2>
+    <p class="sub">Programs that ask for input wait for your answer, just like a computer. Every scan stays in your history.</p>
+    <div class="duo">
+      <div class="device"><img src="img/runningthecode.jpg" alt="Program output in the terminal" loading="lazy"></div>
+      <div class="device lift"><img src="img/history.jpg" alt="History of past scans" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="wrap honest">
+    <h3>An authorship hint for teachers.<br>Labelled experimental. Always.</h3>
+    <p>SnapScript can suggest whether code looks human-written or AI-generated. It's a starting point for a conversation, never proof, and every result says so.</p>
+  </section>
+
+  <section class="wrap close">
+    <img src="img/logo.png" alt="SnapScript chameleon holding a camera">
+    <h2>Code on paper.<br><span class="grad">Run on your phone.</span></h2>
+    <p class="avail">Coming soon to Android and iOS.</p>
+  </section>
+</main>
+
+<footer><div class="wrap">SnapScript · Software Engineering 2 research project · CCC, Calamba City, Philippines</div></footer>
+
+<script>
+const STEPS = [
+  ["Home", "home.jpg", "Your recent scans and examples, ready when you are."],
+  ["Scan", "scanningcode.jpg", "Point the camera at code on paper or a screen."],
+  ["Read", "recognizing.jpg", "Every line read and rebuilt in seconds."],
+  ["Result", "result.jpg", "Editable code, with the language detected for you."],
+  ["Check", "giveswarning.jpg", "Mistakes pointed out by line."],
+  ["Edit", "senttoplayground.jpg", "A real editor with a coding keyboard bar."],
+  ["Run", "runningthecode.jpg", "Run it and see the output."]
+];
+const shot = document.getElementById("shot"), cap = document.getElementById("tourcap"), bar = document.getElementById("tour");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let i = 0, timer = null;
+function show(n) {
+  i = (n + STEPS.length) % STEPS.length;
+  const [label, file, text] = STEPS[i];
+  const apply = () => { shot.src = "img/" + file; shot.alt = label + " screen"; shot.classList.remove("swap"); };
+  if (reduce) apply(); else { shot.classList.add("swap"); setTimeout(apply, 200); }
+  cap.textContent = text;
+  [...bar.children].forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+}
+STEPS.forEach(([label], k) => {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = label;
+  b.addEventListener("click", () => { clearInterval(timer); show(k); });
+  bar.appendChild(b);
+});
+show(0);
+if (!reduce) timer = setInterval(() => show(i + 1), 3400);
+</script>
+
+</body></html>
